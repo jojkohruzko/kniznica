@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knižnica u Jožka</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; color: #333; max-width: 850px; margin: 30px auto; padding: 0 15px; }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 5px; }
+        .podnadpis { text-align: center; color: #666; margin-bottom: 25px; font-size: 15px; }
+        #hladat { width: 100%; padding: 14px; margin-bottom: 20px; border: 2px solid #dcdde1; border-radius: 8px; font-size: 16px; box-sizing: border-box; outline: none; }
+        #hladat:focus { border-color: #3498db; }
+        .kniha { background: white; padding: 14px 18px; margin-bottom: 10px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+        .info h3 { margin: 0 0 4px 0; color: #1e272e; font-size: 17px; }
+        .info p { margin: 0; color: #576574; font-size: 14px; }
+        .stav-volna { color: #27ae60; font-weight: bold; }
+        .stav-pozicana { color: #e74c3c; font-weight: bold; }
+        .btn { background: #3498db; color: white; border: none; cursor: pointer; padding: 9px 16px; border-radius: 6px; font-size: 14px; font-weight: bold; white-space: nowrap; }
+        .btn:hover { background: #2980b9; }
+        .btn-disabled { background: #bdc3c7; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+    <h1>📚 Knižnica u Jožka</h1>
+    <p class="podnadpis">Vyber si knihu a klikni na Rezervovať (spolu 48 kníh)</p>
+
+    <input type="text" id="hladat" onkeyup="filtrujKnihy()" placeholder="🔍 Hľadať knihu alebo autora (napr. Harry Potter, Dahl, Hevier)...">
+
+    <div id="zoznam-knih">
+        <div class="kniha"><div class="info"><h3>The Surprising Lives of Animals</h3><p>Autor: Rôzni autori (ENG) | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Tajomstvo slov</h3><p>Autor: Daniel Hevier | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Strážcovia pohybu</h3><p>Autor: Náučná literatúra | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Tak takéto básne pre deti píše Hevier</h3><p>Autor: Daniel Hevier | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Vianočná pošta</h3><p>Autor: Detská literatúra | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Fantastic Mr. Fox</h3><p>Autor: Roald Dahl (ENG) | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Bol raz jeden život: Pravek</h3><p>Autor: Albert Barillé | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Bol raz jeden život: Mozog, svaly a tuk</h3><p>Autor: Albert Barillé | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Traja pastierikovia</h3><p>Autor: Rozprávka | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Detektív Očko 2: Veľká kniha komiksov</h3><p>Autor: Komiks | Stav: <span class="stav-volna">Voľná</span></button></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Veselé príhody z lesa</h3><p>Autor: Detská literatúra | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Túlavý braček</h3><p>Autor: Hana Košková | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>YOUCAT pre deti</h3><p>Autor: Martin Bialas a kol. | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Smíchula čaruje</h3><p>Autor: Detská literatúra | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Oxford Essential Dictionary</h3><p>Autor: Oxford University Press (ENG) | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>English-Slovak Dictionary (Lower-Secondary School Level)</h3><p>Autor: Slovník (ENG/SK) | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Matilda</h3><p>Autor: Roald Dahl | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Jakub a obrovská broskyňa</h3><p>Autor: Roald Dahl | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Danny, majster sveta</h3><p>Autor: Roald Dahl | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Divoch (1. diel)</h3><p>Autor: David Almond | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Divoch 2</h3><p>Autor: David Almond | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Divoch 3</h3><p>Autor: David Almond | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Chlapec v kopačkách</h3><p>Autor: David Walliams | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Dva roky prázdnin</h3><p>Autor: Jules Verne | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Alcatraz vs. Diabolskí knihovníci</h3><p>Autor: Brandon Sanderson | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Alcatraz vs. The Dark Talent</h3><p>Autor: Brandon Sanderson (ENG) | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Mág (Učeník)</h3><p>Autor: Raymond E. Feist | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Malamandra</h3><p>Autor: Thomas Taylor | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Hry o život</h3><p>Autor: Suzanne Collins | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Hry o život: Balada o vtákoch a hadoch</h3><p>Autor: Suzanne Collins | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>O Guľkovi Bombuľkovi</h3><p>Autor: Mária Ďuríčková | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Fantastické zvery a ich výskyt</h3><p>Autor: J. K. Rowlingová | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Quidditch Through the Ages</h3><p>Autor: J. K. Rowlingová (ENG) | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Famous Five Collection 1</h3><p>Autor: Enid Blyton (ENG) | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Strážcovia Galaxie: Najhľadanejší v galaxii</h3><p>Autor: Marvel / Dan Abnett | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div></div> <div class="kniha"><div class="info"><h3>Harry Potter 1: Kameň mudrcov</h3><p>Autor: J. K. Rowlingová | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Harry Potter 2: Tajomná komnata</h3><p>Autor: J. K. Rowlingová | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Harry Potter 3: Väzeň z Azkabanu</h3><p>Autor: J. K. Rowlingová | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Harry Potter 5: Fénixov rád</h3><p>Autor: J. K. Rowlingová | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Harry Potter 6: Polovičný princ</h3><p>Autor: J. K. Rowlingová | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+        <div class="kniha"><div class="info"><h3>Harry Potter 7: Dary smrti</h3><p>Autor: J. K. Rowlingová | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
+
+    <script>
+        function filtrujKnihy() {
+            let vstup = document.getElementById('hladat').value.toLowerCase();
+            let knihy = document.getElementsByClassName('kniha');
+            for (let i = 0; i < knihy.length; i++) {
+                let text = knihy[i].innerText.toLowerCase();
+                knihy[i].style.display = text.includes(vstup) ? "flex" : "none";
+            }
+        }
+        function rezervuj(tlacidlo) {
+            let nazov = tlacidlo.parentElement.querySelector('h3').innerText;
+            alert('Skvelý výber! Povedz Jožkovi alebo mu napíš správu, že si chceš požičať knihu: "' + nazov + '".');
+        }
+    </script>
+
+</body>
+</html>
