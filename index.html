@@ -77,7 +77,9 @@
         <div class="kniha"><div class="info"><h3>Strašidelné príbehy skvelých kamošov</h3><p>Autor: Jeff Kyney | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
         <div class="kniha"><div class="info"><h3>Alfred Hitchcock a Traja pátrači 7: Tajomstvo ostrova kostier</h3><p>Autor: Robert Arthur | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
 
-   <script>
+<script>
+        const MOJ_EMAIL = "SEM_NAPIS_SVOJ_EMAIL";
+
         function filtrujKnihy() {
             let vstup = document.getElementById('hladat').value.toLowerCase();
             let knihy = document.getElementsByClassName('kniha');
@@ -96,7 +98,9 @@
             tlacidlo.innerText = "Odosielam...";
             tlacidlo.disabled = true;
 
-            fetch("jojko.hruz@gmail.com", {
+            let adresa = "https://formsubmit.co" + "/ajax/" + jojko.hruz@gmail.com;
+
+            fetch(adresa, {
                 method: "POST",
                 headers: { 
                     'Content-Type': 'application/json',
@@ -108,20 +112,21 @@
                     Ziadatel: meno
                 })
             })
-            .then(response => response.json())
+            .then(response => {
+                if (!response.ok) throw new Error("Chyba siete");
+                return response.json();
+            })
             .then(data => {
                 alert('Hotovo! Rezervácia na knihu "' + nazov + '" bola odoslaná Jožkovi na e-mail.');
                 tlacidlo.innerText = "Rezervované ✓";
                 tlacidlo.style.background = "#27ae60";
             })
             .catch(error => {
-                alert('Nepodarilo sa odoslať e-mail. Skús to znova alebo napíš Jožkovi správu.');
+                alert('Nepodarilo sa odoslať e-mail. Skontroluj, či si e-mail v kóde aktivoval.');
                 tlacidlo.innerText = "Rezervovať";
                 tlacidlo.disabled = false;
             });
         }
     </script>
 
-
-</body>
 </html>
