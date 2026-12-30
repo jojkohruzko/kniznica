@@ -78,7 +78,7 @@
         <div class="kniha"><div class="info"><h3>Alfred Hitchcock a Traja pátrači 7: Tajomstvo ostrova kostier</h3><p>Autor: Robert Arthur | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
 
 <script>
-        const MOJ_EMAIL = "SEM_NAPIS_SVOJ_EMAIL";
+        const MOJ_EMAIL = "jojko.hruz@gmail.com";
 
         function filtrujKnihy() {
             let vstup = document.getElementById('hladat').value.toLowerCase();
@@ -98,7 +98,7 @@
             tlacidlo.innerText = "Odosielam...";
             tlacidlo.disabled = true;
 
-            let adresa = "https://formsubmit.co" + "/ajax/" + jojko.hruz@gmail.com;
+            let adresa = "https://formsubmit.co" + "/ajax/" + MOJ_EMAIL;
 
             fetch(adresa, {
                 method: "POST",
