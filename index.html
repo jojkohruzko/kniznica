@@ -77,7 +77,7 @@
         <div class="kniha"><div class="info"><h3>Strašidelné príbehy skvelých kamošov</h3><p>Autor: Jeff Kyney | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
         <div class="kniha"><div class="info"><h3>Alfred Hitchcock a Traja pátrači 7: Tajomstvo ostrova kostier</h3><p>Autor: Robert Arthur | Stav: <span class="stav-volna">Voľná</span></p></div><button class="btn" onclick="rezervuj(this)">Rezervovať</button></div>
  <script>
-        const MOJ_EMAIL = "jojko.hruz@gmail.com";
+        const PRISTUPOVY_KLUC = "77051465-67e4-4c6f-b531-d1611dff9032";
 
         function filtrujKnihy() {
             let vstup = document.getElementById('hladat').value.toLowerCase();
@@ -97,31 +97,42 @@
             tlacidlo.innerText = "Odosielam...";
             tlacidlo.disabled = true;
 
-            // Vytvorenie skrytého formulára, ktorý prehliadač nikdy nezablokuje
-            let form = document.createElement("form");
-            form.method = "POST";
-            form.action = "https://formsubmit.co" + "/" + MOJ_EMAIL;
+            let adresa = "https://" + "api." + "web3forms.com" + "/submit";
 
-            let polia = {
-                "_subject": "Nová rezervácia z Knižnice u Jožka!",
-                "_captcha": "false",
-                "_next": window.location.href,
-                "Kniha": nazov,
-                "Ziadatel": meno
-            };
-
-            for (let kluc in polia) {
-                let input = document.createElement("input");
-                input.type = "hidden";
-                input.name = kluc;
-                input.value = polia[kluc];
-                form.appendChild(input);
-            }
-
-            document.body.appendChild(form);
-            form.submit();
+            fetch(adresa, {
+                method: "POST",
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    access_key: PRISTUPOVY_KLUC,
+                    subject: "Nová rezervácia z Knižnice u Jožka!",
+                    Kniha: nazov,
+                    Ziadatel: meno
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Hotovo! Rezervácia na knihu "' + nazov + '" bola odoslaná Jožkovi na e-mail.');
+                    tlacidlo.innerText = "Rezervované ✓";
+                    tlacidlo.style.background = "#27ae60";
+                } else {
+                    alert('Chyba: ' + data.message);
+                    tlacidlo.innerText = "Rezervovať";
+                    tlacidlo.disabled = false;
+                }
+            })
+            .catch(error => {
+                alert('Nepodarilo sa pripojiť na server. Skontroluj internet.');
+                tlacidlo.innerText = "Rezervovať";
+                tlacidlo.disabled = false;
+            });
         }
     </script>
 
-
+</body>
 </html>
+
+       
